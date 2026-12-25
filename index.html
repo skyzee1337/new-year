@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <div class="main-element">
+            <span class="christmas-tree">🎄</span>
+        </div>
+        <div class="text">
+            <p>С новым годом!</p>
+        </div>
+        <div class="snowflake-text">
+            <p>❄️Поздравление!❄️</p>
+        </div>
+    </div>
+
+    <!-- Секретная кнопка -->
+    <button class="secret-btn" onclick="runSkeleton()">🎁</button>
+
+    <!-- Картинка со скелетом -->
+    <img src="sceleton.png" alt="Скелет" class="skeleton" id="skeleton">
+
+    <script>
+        function runSkeleton() {
+            const skel = document.getElementById('skeleton');
+            skel.classList.remove('run');
+            void skel.offsetWidth; // Перезапуск при повторном клике
+            skel.classList.add('run');
+        }
+    </script>
+</body>
+</html>

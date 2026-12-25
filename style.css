@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #000000 0%, #09152b 60%, #102a54 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden; /* Чтобы не появлялась полоса прокрутки снизу */
+}
+
+/* Центральная карточка */
+.card {
+    background-color: #164069;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    max-width: 350px;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px) rotate(3deg);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+}
+
+.main-element {
+    margin-bottom: 15px;
+}
+
+.christmas-tree {
+    font-size: 80px;
+    display: inline-block;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+}
+
+.text p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 10px 0;
+}
+
+.snowflake-text p {
+    font-size: 18px;
+    color: #bae6fd;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+/* Секретная кнопка */
+.secret-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 20;
+}
+
+.secret-btn:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Скелет за правым краем экрана */
+.skeleton {
+    position: fixed;
+    bottom: 10px;
+    right: -250px;
+    width: 160px;
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* Быстрый забег за 1.4 секунды */
+.skeleton.run {
+    animation: sprint 1.0s linear forwards, bounce 0.2s ease-in-out infinite;
+}
+
+@keyframes sprint {
+    0% {
+        right: -250px;
+    }
+    100% {
+        right: 110vw;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
